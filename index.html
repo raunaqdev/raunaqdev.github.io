@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raunaq Singh Dev Portfolio</title>
+<meta name="description" content="Data analysis, machine learning and AI projects by Raunaq (Ronny) Singh Dev, with interactive charts rebuilt from each project's data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raunaqdev.github.io/">
+<meta property="og:title" content="Raunaq Singh Dev: data analysis, machine learning and AI projects">
+<meta property="og:description" content="Interactive charts and write-ups for my GitHub projects: Canadian surgical wait times, GitHub issue classification, a RAG boardroom app and a bilingual chatbot.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect x='1' y='1' width='42' height='42' rx='4' fill='%23fff' stroke='%231b1b1b' stroke-width='2'/%3E%3Crect x='9' y='24' width='6' height='12' fill='%231b1b1b'/%3E%3Crect x='19' y='16' width='6' height='20' fill='%231b1b1b'/%3E%3Crect x='29' y='8' width='6' height='28' fill='%23c08a14'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: a research centre's publication desk, calm and exact; every project reads as a report led by its finding
+   IDEA   the front page of a data "fact tank": masthead, lead report with its chart, short reads, numbered key facts
+   PICTURE the lead chart (Canadian surgical waits 2010–2023) at the centre of the front page; each report carries true charts with Chart/Data tabs
+   COLOUR white newsprint, near-black ink, black top strip, one gold for the lead series, slate blue and teal in support (validated for CVD)
+   TYPE   Source Serif 4 for headlines and reading text, Libre Franklin for labels, charts, numbers and navigation
+   LAYOUT laptop: three-column front page (cards | lead | cards), then publications list + key-numbers rail; phone: lead first, then cards stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141414);--ink:light-dark(#1b1b1b,#ececec);--ink2:light-dark(#5b5b5b,#a9a9a9);--rule:light-dark(#dadada,#343434);--hair:light-dark(#ececec,#262626);--soft:light-dark(#f5f4f0,#1c1c1c);
+--gold:light-dark(#c08a14,#c4901f);--goldtx:light-dark(#946a0b,#d9a63c);--blue:light-dark(#3d6fa8,#5a8ad8);--teal:light-dark(#2a9d8f,#1f9e86);--link:light-dark(#1d5ea8,#86b4ec);--neutral:light-dark(#6d6d6d,#8c8c8c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+a{color:var(--link)}
+.sans{font-family:"Libre Franklin","Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.strip{background:#111;color:#f2f2f2;font:600 12px/1 "Libre Franklin",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.strip .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
+.strip a{color:#f2f2f2;text-decoration:none;margin-left:18px}.strip a:first-child{margin-left:0}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;padding-bottom:20px}
+.brand{display:flex;align-items:center;gap:14px;color:var(--ink);text-decoration:none}
+.brand svg{width:44px;height:44px;flex:none}
+.brand b{display:block;font:600 clamp(26px,3.4vw,34px)/1.05 "Source Serif 4",Georgia,serif;letter-spacing:-.01em}
+.brand span{font:500 14px/1.3 "Libre Franklin",Arial,sans-serif;color:var(--ink2)}
+.brand b{color:var(--ink)}
+.seek{font:500 14px/1.4 "Libre Franklin",Arial,sans-serif;color:var(--ink2);max-width:330px;text-align:right}
+.seek a{font-weight:700}
+nav.main{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+nav.main .wrap{display:flex;gap:4px 30px;flex-wrap:wrap;justify-content:center;padding-top:4px;padding-bottom:4px}
+nav.main a{font:600 13px/1 "Libre Franklin",Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);text-decoration:none;padding:12px 0;border-bottom:3px solid transparent}
+nav.main a[aria-current=page]{border-bottom-color:var(--gold)}
+nav.main a:hover,nav.main a:focus-visible{border-bottom-color:var(--ink2);outline:none}
+.view{display:none}.view.on{display:block}
+.kick{font:600 12px/1.2 "Libre Franklin",Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);margin:0 0 8px}
+.kick i{font-style:normal;display:inline-block;width:1px;height:10px;background:var(--ink2);margin:0 7px;vertical-align:-1px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:700}
+h2{font-size:22px;line-height:1.2;font-weight:700}
+h3{font-size:19px;line-height:1.25;font-weight:700}
+h2 a,h3 a,h1 a{color:var(--ink);text-decoration:none}h2 a:hover,h3 a:hover,h1 a:hover{text-decoration:underline}
+.dek{color:var(--ink);margin:10px 0 0;font-size:17px}
+.front{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr) minmax(0,1fr);gap:0;padding-top:28px;padding-bottom:30px}
+.front>div{padding:0 24px}.front>div:first-child{padding-left:0;border-right:1px solid var(--rule)}.front>div:last-child{padding-right:0;border-left:1px solid var(--rule)}
+.card{padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--rule)}.card:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.thumb{display:block;background:var(--soft);border:1px solid var(--hair);aspect-ratio:16/10;margin-bottom:14px}
+.thumb svg{width:100%;height:100%;display:block}
+.card p{font-size:15.5px;margin:8px 0 0;color:var(--ink2)}
+.lead h1{font-size:clamp(28px,3.2vw,38px);margin-top:16px}
+.related{font:14px/1.45 "Libre Franklin",Arial,sans-serif;margin:14px 0 0;padding-left:18px}
+.related a{color:var(--ink);font-weight:700}
+.figure{border-top:1px solid var(--ink);padding-top:12px;margin:0}
+.figure .ft{font:700 17px/1.3 "Libre Franklin",Arial,sans-serif;margin:0;text-wrap:balance}
+.figure .fs{font:italic 15px/1.4 "Source Serif 4",Georgia,serif;color:var(--ink2);margin:6px 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:600 13px/1.2 "Libre Franklin",Arial,sans-serif;margin:0 0 6px;color:var(--ink)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}.legend i.sq{height:10px;width:10px;border-radius:2px}
+.fig{position:relative;height:330px}.fig.tall{height:380px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig svg text{font:13px "Libre Franklin",Arial,sans-serif;fill:var(--ink2);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fig svg text.lab{font-weight:700;fill:var(--ink)}
+.fnote{font:13px/1.45 "Libre Franklin",Arial,sans-serif;color:var(--ink2);margin:12px 0 0}
+.credit{font:700 12px/1 "Libre Franklin",Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 0;color:var(--ink)}
+.tabs{display:flex;gap:2px;margin-top:12px;border-top:1px solid var(--rule);padding-top:8px}
+.tabs button{font:600 13px/1 "Libre Franklin",Arial,sans-serif;background:none;border:0;color:var(--ink2);padding:10px 12px;min-height:40px;cursor:pointer;border-radius:3px}
+.tabs button[aria-selected=true]{background:var(--soft);color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--link)}
+.tview{display:none}.figure.data .tview{display:block}.figure.data .cview{display:none}
+table{border-collapse:collapse;width:100%;font:14px/1.4 "Libre Franklin",Arial,sans-serif}
+th,td{padding:7px 8px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}th{font-weight:700;border-bottom:1px solid var(--ink)}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+.scroll{overflow-x:auto}
+.rows{display:grid;grid-template-columns:max-content minmax(0,1fr) 3.4em;gap:7px 10px;align-items:center;font:14px/1.2 "Libre Franklin",Arial,sans-serif;margin-top:6px}
+.rows .l{color:var(--ink)}.rows .l.hl{font-weight:700}
+.rows .t{height:16px;position:relative}
+.rows .b{height:100%;border-radius:0 4px 4px 0;background:var(--gold);transition:filter .15s}
+.rows .b.n{background:var(--neutral)}.rows .b.bl{background:var(--blue)}.rows .b.te{background:var(--teal)}
+.rows .v{font-variant-numeric:tabular-nums;color:var(--ink);text-align:right;font-weight:600}
+.rows [data-tip]:hover .b,.rows .t:hover .b{filter:brightness(1.12)}
+.grp{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 12px;align-items:center;font:14px/1.2 "Libre Franklin",Arial,sans-serif;margin-top:8px}
+.grp .bars{display:grid;gap:2px}.grp .bar{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:8px;align-items:center}
+.grp .bar .t{height:13px}.grp .bar .b{height:100%;border-radius:0 4px 4px 0}
+.grp .bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.range{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:14px 12px;align-items:center;font:14px/1.2 "Libre Franklin",Arial,sans-serif}
+.range .t{position:relative;height:22px;border-bottom:1px solid var(--hair)}
+.range .r{position:absolute;top:7px;height:8px;border-radius:4px;background:var(--gold)}
+.range .r::before,.range .r::after{content:"";position:absolute;top:-3px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--bg)}
+.range .r::before{left:-7px}.range .r::after{right:-7px}
+.range .ax{position:relative;height:18px;font-size:12px;color:var(--ink2)}.range .ax span{position:absolute;transform:translateX(-50%)}
+.tip{position:fixed;z-index:20;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:0 4px 14px rgba(0,0,0,.14);border-radius:4px;padding:8px 10px;font:13px/1.45 "Libre Franklin",Arial,sans-serif;opacity:0;transition:opacity .1s;max-width:240px}
+.tip b{display:block;margin-bottom:2px}.tip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+.tip .row{display:flex;justify-content:space-between;gap:14px}.tip .row span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
+.band2{border-top:1px solid var(--rule)}
+.pubs{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:40px;padding-top:30px;padding-bottom:40px}
+.sh{font:700 17px/1.2 "Libre Franklin",Arial,sans-serif;border-bottom:1px solid var(--ink2);padding-bottom:8px;margin:0 0 4px}
+.pub{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.pub .thumb{margin:0}.pub p{margin:6px 0 0;font-size:15.5px;color:var(--ink2)}
+.nums{list-style:none;margin:0;padding:0}
+.nums li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:14px 0;border-bottom:1px solid var(--hair);font-size:16px;line-height:1.35}
+.nums li::before{content:counter(n);counter-increment:n;font:700 20px/1.1 "Libre Franklin",Arial,sans-serif;color:var(--goldtx)}
+.nums{counter-reset:n}.nums a{color:var(--ink);text-decoration:none}.nums a:hover{text-decoration:underline}
+.hire{background:var(--soft);border:1px solid var(--hair);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 30px;padding:22px 26px;margin:0 0 40px}
+.hire h2{font-size:21px}.hire p{margin:4px 0 0;font:14px/1.45 "Libre Franklin",Arial,sans-serif;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:3px;background:var(--gold);color:#111;font:700 14px/1 "Libre Franklin",Arial,sans-serif;text-decoration:none}
+.btn.ghost{background:transparent;border:1px solid var(--ink2);color:var(--ink)}
+.btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.report{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;padding-top:30px;padding-bottom:48px}
+.report article{max-width:760px}
+.byline{font:14px/1.5 "Libre Franklin",Arial,sans-serif;color:var(--ink2);margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.byline a{font-weight:700}
+details.about{background:var(--soft);border:1px solid var(--hair);margin:24px 0 8px;font-size:16px}
+details.about summary{cursor:pointer;font:700 14px/1 "Libre Franklin",Arial,sans-serif;padding:14px 16px;min-height:44px;list-style-position:inside}
+details.about div{padding:0 18px 12px}
+.fact{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 10px;margin:34px 0 0}
+.fact>.n{font:700 46px/0.9 "Libre Franklin",Arial,sans-serif;color:var(--goldtx)}
+.fact>p{margin:0}.fact>p b{font-family:"Libre Franklin",Arial,sans-serif;font-size:17px}
+.fact>.figure,.fact>.full{grid-column:1/-1;margin-top:18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:26px 0 6px}
+.tiles div{background:var(--bg);padding:14px 16px}
+.tiles b{display:block;font:700 clamp(26px,3vw,32px)/1.05 "Libre Franklin",Arial,sans-serif}
+.tiles span{display:block;font:13.5px/1.35 "Libre Franklin",Arial,sans-serif;color:var(--ink2)}
+aside.rail .box{margin-bottom:28px}
+aside.rail .bar{background:light-dark(#111,#2c2c2c);color:#f2f2f2;font:700 12px/1 "Libre Franklin",Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:9px 12px}
+aside.rail ul{list-style:none;margin:0;padding:0}
+aside.rail li{padding:11px 12px;border-bottom:1px solid var(--hair);font:14.5px/1.35 "Libre Franklin",Arial,sans-serif}
+aside.rail li a{color:var(--ink);text-decoration:none;font-weight:600}aside.rail li a:hover{text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px}.chips span{font:13px/1 "Libre Franklin",Arial,sans-serif;border:1px solid var(--rule);border-radius:3px;padding:7px 9px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:40px 0 0;counter-reset:s}
+.flow div{position:relative;padding:14px 14px 14px 0;border-top:3px solid var(--gold);font:14px/1.4 "Libre Franklin",Arial,sans-serif;color:var(--ink2)}
+.flow div b{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}
+.flow div::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:0;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);font:700 12px/20px "Libre Franklin",Arial,sans-serif;text-align:center;color:var(--ink)}
+.flow div{padding-top:22px}
+.diag{margin:20px 0 0;border:1px solid var(--hair);background:var(--soft)}
+.diag svg{display:block;width:100%;height:auto}
+.diag text{font:13px "Libre Franklin",Arial,sans-serif;fill:var(--ink)}
+.diag .sub{fill:var(--ink2);font-size:12px}
+.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px;margin-top:20px}
+.cv h3{font-family:"Libre Franklin",Arial,sans-serif;font-size:15px;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--ink);padding-bottom:6px;margin-bottom:6px}
+.cv ul{list-style:none;padding:0;margin:0}.cv li{padding:9px 0;border-bottom:1px solid var(--hair);font-size:16px;line-height:1.4}
+.cv li small{display:block;font:13.5px/1.4 "Libre Franklin",Arial,sans-serif;color:var(--ink2)}
+footer{background:#111;color:#d8d8d8;font:14px/1.5 "Libre Franklin",Arial,sans-serif}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:28px;padding-top:34px;padding-bottom:34px}
+footer b{display:block;color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+footer a{color:#f2f2f2}footer p{margin:0 0 6px}
+footer .fine{grid-column:1/-1;border-top:1px solid #333;padding-top:14px;color:#9a9a9a;font-size:13px}
+@media(max-width:980px){.front{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.front>.lead{grid-column:1/-1;order:-1;padding:0 0 26px;border-bottom:1px solid var(--rule);margin-bottom:24px}.front>div:first-child{padding-left:0}.front>div:last-child{border-left:0;padding-right:0}.report{grid-template-columns:minmax(0,1fr)}.pubs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.flow{grid-template-columns:minmax(0,1fr);gap:26px 0}.front .thumb{display:none}nav.main .wrap{flex-wrap:nowrap;overflow-x:auto}nav.main a{flex:none}.front{grid-template-columns:minmax(0,1fr)}.front>div{padding:0!important;border:0!important}.front>div:first-child{border-bottom:1px solid var(--rule)!important;padding-bottom:22px!important;margin-bottom:22px}.seek{text-align:left}.pub{grid-template-columns:96px minmax(0,1fr);gap:14px}.fig{height:280px}.fig.tall{height:320px}.cv{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}nav.main .wrap{justify-content:flex-start;gap:0 18px}.strip .wrap>span:first-child{display:none}.fact{grid-template-columns:34px minmax(0,1fr)}.fact>.n{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap"><span>Data, models and charts from my GitHub projects</span><span><a href="https://github.com/raunaqdev">GitHub</a><a href="https://www.linkedin.com/in/ronnysinghdev">LinkedIn</a><a href="#about">Contact</a></span></div></div>
+<header class="mast"><div class="wrap">
+<a class="brand" href="#home" aria-label="Raunaq Singh Dev, home">
+<svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="3" fill="none" style="stroke:var(--ink)" stroke-width="2"/><rect x="9" y="24" width="6" height="12" style="fill:var(--ink)"/><rect x="19" y="16" width="6" height="20" style="fill:var(--ink)"/><rect x="29" y="8" width="6" height="28" style="fill:var(--gold)"/></svg>
+<span><b>Raunaq Singh Dev</b><span>Data analysis, machine learning and AI projects</span></span></a>
+<p class="seek">Based in Burnaby, BC. Open to junior data, AI and cloud roles. <a href="#about">About me</a></p>
+</div></header>
+<nav class="main" aria-label="Sections"><div class="wrap">
+<a href="#home">Projects</a><a href="#wait-times">Health wait times</a><a href="#bug-prediction">Bug prediction</a><a href="#boardroom">AI Boardroom</a><a href="#chatbot">Battery chatbot</a><a href="#about">About</a>
+</div></nav>
+
+<main>
+<!-- ============ FRONT PAGE ============ -->
+<section class="view" id="v-home">
+<div class="wrap front">
+<div>
+<div class="card"><a class="thumb" href="#bug-prediction" aria-label="Bug prediction report"><svg viewBox="0 0 160 100" aria-hidden="true"><g style="fill:var(--blue)"><rect x="18" y="22" width="98" height="12" rx="2"/><rect x="18" y="44" width="98" height="12" rx="2"/></g><rect x="18" y="66" width="21" height="12" rx="2" style="fill:var(--gold)"/><line x1="16" y1="14" x2="16" y2="86" style="stroke:var(--ink2)"/></svg></a>
+<p class="kick">Short read<i></i>Jan 18, 2025</p><h3><a href="#bug-prediction">A text classifier caught about 8 in 10 GitHub bugs, but fewer than 2 in 10 questions</a></h3>
+<p>150,000 labelled GitHub issues, cleaned in MongoDB and PySpark, then classified with NLP models.</p></div>
+<div class="card"><a class="thumb" href="#chatbot" aria-label="Battery chatbot project"><svg viewBox="0 0 160 100" aria-hidden="true"><g style="fill:var(--gold)"><rect x="40" y="20" width="100" height="9" rx="4"/><rect x="40" y="40" width="50" height="9" rx="4"/><rect x="28" y="60" width="28" height="9" rx="4"/><rect x="20" y="80" width="10" height="9" rx="4"/></g></svg></a>
+<p class="kick">Project<i></i>Jan 18, 2025</p><h3><a href="#chatbot">A bilingual sales chatbot for a lithium battery supplier</a></h3>
+<p>37 intents, a cart and checkout flow, English–French replies and spoken answers.</p></div>
+</div>
+<div class="lead">
+<figure class="figure" data-chart="waitLine" data-compact="1"></figure>
+<p class="kick" style="margin-top:20px">Report<i></i>Jan 17, 2025</p>
+<h1><a href="#wait-times">Canadians waited 63% longer for knee replacements in 2023 than in 2010, even as the number of doctors grew</a></h1>
+<p class="dek">I merged 16 years of national physician-supply and surgical wait-time tables to see where waits grew, which provinces lag and whether staffing explains the gap.</p>
+<ul class="related"><li>Related: <a href="#wait-times">Knee replacement waits ranged from 94 days in Ontario to 318 in Saskatchewan</a></li></ul>
+</div>
+<div>
+<div class="card"><a class="thumb" href="#boardroom" aria-label="AI Boardroom project"><svg viewBox="0 0 160 100" aria-hidden="true"><g style="stroke:var(--ink2)" stroke-width="2" fill="none"><path d="M30 50H62M86 50h20"/><path d="M106 50l18-22M106 50h18M106 50l18 22"/></g><rect x="14" y="40" width="20" height="20" rx="2" style="fill:var(--ink2)"/><rect x="60" y="38" width="28" height="24" rx="3" style="fill:var(--blue)"/><g style="fill:var(--gold)"><circle cx="130" cy="26" r="8"/><circle cx="130" cy="50" r="8"/><circle cx="130" cy="74" r="8"/></g></svg></a>
+<p class="kick">Decoded<i></i>Jul 6, 2026</p><h3><a href="#boardroom">How I built a boardroom of three AI executives that argue over your PDF</a></h3>
+<p>Retrieval-augmented generation with OpenAI embeddings and GPT-4o in Next.js.</p></div>
+<div class="card"><p class="kick">About the author</p><h3><a href="#about">Raunaq (Ronny) Singh Dev</a></h3>
+<p>Data analyst with a Post-Baccalaureate Diploma in Applied Data Science from Thompson Rivers University. Experience in AI data evaluation at TELUS Digital and AWS cloud migration.</p></div>
+</div>
+</div>
+
+<div class="band2"><div class="wrap pubs">
+<div><p class="sh">Latest projects</p><div id="publist"></div></div>
+<aside><p class="sh">Key numbers</p><ol class="nums" id="keynums"></ol></aside>
+</div></div>
+<div class="wrap"><div class="hire"><div><h2>Hiring for a junior data, AI or cloud role?</h2><p>I'd be glad to walk you through any of these projects. Email raunaq.dev19@gmail.com</p></div><div class="btns"><a class="btn" href="mailto:raunaq.dev19@gmail.com">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/ronnysinghdev">LinkedIn</a></div></div></div>
+</section>
+
+<!-- ============ WAIT TIMES ============ -->
+<section class="view" id="v-wait-times"><div class="wrap report">
+<article>
+<p class="kick">Report<i></i>Jan 17, 2025</p>
+<h1>Canadians waited 63% longer for knee replacements in 2023 than in 2010, even as the number of doctors grew</h1>
+<p class="dek">Median waits for hip and knee replacement jumped during the pandemic and have not returned to earlier levels. Physician supply rose steadily over the same years, which suggests headcount alone does not set wait times.</p>
+<p class="byline"><span>By Raunaq Singh Dev</span><a href="https://github.com/raunaqdev/pallative-care-project">View code on GitHub</a></p>
+<div class="tiles"><div><b>+63%</b><span>Median knee replacement wait, 2010 to 2023 (99 to 161 days)</span></div><div><b>59%</b><span>Knee patients treated within the benchmark in 2023, down from 80%</span></div><div><b>+49%</b><span>Physicians in Canada, 2008 to 2023 (65,440 to 97,384)</span></div><div><b>0.91</b><span>R² of the best model (random forest) on held-out rows</span></div></div>
+<details class="about"><summary>About this research</summary><div>
+<p>The project combines two Canadian Institute for Health Information (CIHI) tables saved in the repo: physician supply and distribution by specialty and region (2008–2023, 65,176 rows), and wait times for priority procedures (50th and 90th percentile days, volumes and share meeting benchmark). I mapped physician specialties and surgical procedures into shared categories (for example, oncology, diagnostic imaging and surgical interventions), built a province-year-category key, and inner-joined the tables into 13,219 rows.</p>
+<p>For modelling, numeric fields were standardized and categorical fields label-encoded. Five regressors predicted the number of physicians in each row, compared on an 80/20 split with 5-fold cross-validation. Highly collinear fields (male and female counts, population) were removed first. Charts on this page are rebuilt directly from the CIHI rows in the repo; national figures are CIHI's Canada-level values.</p>
+<p>Tools: Python, pandas, scikit-learn, matplotlib, seaborn, Flask (a small prediction form in <code>app.py</code>).</p></div></details>
+
+<div class="fact"><span class="n">1</span><p><b>Median waits for joint replacement climbed through the 2010s and spiked in 2020.</b> Half of Canadian knee replacement patients waited 99 days or less in 2010. By 2019 it was 121 days; in 2020 it reached 197. The 2023 figure, 161 days, is still 63% above 2010. Hip replacement followed the same path (83 to 131 days), while cataract surgery rose more modestly (52 to 66 days).</p>
+<figure class="figure" data-chart="waitLine"></figure></div>
+
+<div class="fact"><span class="n">2</span><p><b>Where you live matters as much as when.</b> In 2023, half of Ontario's knee replacement patients were treated within 94 days. In Saskatchewan the median was 318 days, more than three times as long. British Columbia (156 days) sat just under the national median.</p>
+<figure class="figure" data-chart="kneeProv"></figure></div>
+
+<div class="fact"><span class="n">3</span><p><b>Fewer patients are treated within the clinical benchmark.</b> The share of knee replacements done within the benchmark (26 weeks) fell from 80% in 2010 to 59% in 2023. Hip replacement fell from 84% to 66%, and cataract surgery from 83% to 70%.</p>
+<figure class="figure" data-chart="bench"></figure></div>
+
+<div class="fact"><span class="n">4</span><p><b>Physician supply grew faster than the population.</b> Canada had 65,440 physicians in 2008 and 97,384 in 2023, a 49% increase. Per 100,000 residents, supply rose from 197 to 243, though it has been flat since 2019.</p>
+<figure class="figure" data-chart="docs"></figure></div>
+
+<div class="fact"><span class="n">5</span><p><b>Tree-based models captured the relationships linear models missed.</b> With collinear fields removed, linear and ridge regression explained about 18% of the variation in physician counts. A random forest explained 91% on held-out rows (cross-validated R² 0.94), and gradient boosting 79%. Wait-time percentiles were only weakly correlated with physician counts (r ≈ −0.05), consistent with fact 4.</p>
+<figure class="figure" data-chart="models"></figure></div>
+</article>
+<aside class="rail" data-rail="wait-times"></aside>
+</div></section>
+
+<!-- ============ BUG PREDICTION ============ -->
+<section class="view" id="v-bug-prediction"><div class="wrap report">
+<article>
+<p class="kick">Short read<i></i>Jan 18, 2025</p>
+<h1>A text classifier caught about 8 in 10 GitHub bugs, but fewer than 2 in 10 questions</h1>
+<p class="dek">Our team trained models to sort GitHub issues into bugs, feature requests and questions. Overall accuracy reached 73%, but questions, the smallest class, were usually mislabelled.</p>
+<p class="byline"><span>By Raunaq Singh Dev, Shivani Tyagi and Himanshu Borse</span><a href="https://github.com/raunaqdev/GitHub-bug-prediction">View code on GitHub</a></p>
+<div class="tiles"><div><b>480,000</b><span>Issues loaded into MongoDB Atlas across 3 collections</span></div><div><b>72.6%</b><span>Accuracy of TF-IDF + logistic regression on 29,937 held-out issues</span></div><div><b>17%</b><span>Recall on questions, against 78% for bugs and features</span></div></div>
+<details class="about"><summary>About this research</summary><div>
+<p>A team project for ADSC 3910 at Thompson Rivers University (Fall 2024), using the public GitHub Bugs Prediction dataset (MachineHack/Kaggle): 150,000 labelled training issues, 30,000 test issues and 300,000 extra rows. We loaded the data into MongoDB Atlas, used aggregation pipelines for quality checks (251 duplicate titles, no nulls), explored it in PySpark on Databricks, and cleaned text with NLTK (HTML, URLs, emoji, stop words, lemmatization).</p>
+<p>Models: TF-IDF and bag-of-words features with logistic regression, multinomial naive Bayes and random forest, plus a BERT (bert-base-uncased) pilot on a 1,000-issue sample. The pipeline ships as CLI scripts (<code>eda.py</code>, <code>preprocessing.py</code>, <code>train.py</code>, <code>predict.py</code>) in a Cookiecutter Data Science layout.</p></div></details>
+
+<div class="fact"><span class="n">1</span><p><b>Questions are only 9% of the training data.</b> Of 150,000 labelled issues, 46% are feature requests and 45% are bugs. That imbalance shapes everything the model learns.</p>
+<figure class="figure" data-chart="labels"></figure></div>
+
+<div class="fact"><span class="n">2</span><p><b>The model is reliable on bugs and features but misses most questions.</b> Logistic regression recalled 78% of bugs and 78% of feature requests in the held-out set, but only 17% of questions. When it did predict "question," it was right 56% of the time.</p>
+<figure class="figure" data-chart="recall"></figure></div>
+
+<div class="fact"><span class="n">3</span><p><b>On new data, the model under-predicts questions.</b> Across the 29,919 unlabelled test issues, the model labelled 5.7% as questions, compared with 9.4% in the labelled training data, and labelled more issues as feature requests (51.3% vs 46.1%). A BERT pilot on 1,000 issues reached 69% accuracy with the same weakness (question recall 14%), which points to the class imbalance, not model size, as the thing to fix next (for example with class weights or resampling).</p>
+<figure class="figure" data-chart="shift"></figure></div>
+</article>
+<aside class="rail" data-rail="bug-prediction"></aside>
+</div></section>
+
+<!-- ============ BOARDROOM ============ -->
+<section class="view" id="v-boardroom"><div class="wrap report">
+<article>
+<p class="kick">Decoded<i></i>Jul 6, 2026</p>
+<h1>How I built a boardroom of three AI executives that argue over your PDF</h1>
+<p class="dek">Upload a pitch deck or business plan and a simulated CEO, CTO and CFO each respond from their own angle, build on one another, and close with a consensus summary, all grounded in passages retrieved from the document.</p>
+<p class="byline"><span>By Raunaq Singh Dev, with Ansh Mehta</span><a href="https://github.com/raunaqdev/ai-boardroom">View code on GitHub</a></p>
+<div class="tiles"><div><b>1,000</b><span>Characters per chunk, with 200 overlapping</span></div><div><b>Top 5</b><span>Chunks retrieved by cosine similarity per question</span></div><div><b>3</b><span>Executive personas in one streamed GPT-4o reply</span></div><div><b>1</b><span>LLM call per turn, by design</span></div></div>
+<div class="diag" id="ragdiag" role="img" aria-label="Pipeline: PDF upload, text extraction with pdf.js, chunking, embeddings, cosine search for the top five chunks, then one GPT-4o call that answers as CEO, CTO and CFO and streams back."></div>
+<p class="fnote">Pipeline as implemented in <code>src/lib/rag.ts</code> and <code>src/app/api/chat/route.ts</code>.</p>
+<div class="fact"><span class="n">1</span><p><b>I owned the orchestration layer.</b> I wrote the multi-persona system prompt, the streaming response handling and the retrieval-to-prompt wiring; Ansh worked on the RAG scaffolding and the interface. The prompt makes Victoria (CEO) weigh market and strategy, David (CTO) feasibility and architecture, and Peter (CFO) cost and ROI, then forces a bullet-point summary of consensus and action items.</p></div>
+<div class="fact"><span class="n">2</span><p><b>It is one model call, not three agents, and that was deliberate.</b> A single structured prompt is fast and cheap, but the personas can't skip a turn, ask a clarifying question or call tools on their own. The next step would be a LangGraph state graph with one node per executive and a synthesis step. Embeddings live in the browser session and are brute-force searched, which is fine for a few dozen chunks but would need a vector database to scale.</p></div>
+<div class="fact"><span class="n">3</span><p><b>Two silent failures taught me to check the installed version, not the docs.</b> The PDF parser returned empty strings instead of errors, so every prompt had no context; switching to Mozilla's pdf.js fixed it once Next.js was told to leave it unbundled. Then AI SDK v5 had removed the <code>append()</code> helper that tutorials still show, so I read the response stream myself with a <code>ReadableStream</code> reader.</p></div>
+<div class="fact"><span class="n">4</span><p><b>Stack.</b> Next.js 16 (App Router), React 19 and TypeScript; Vercel AI SDK with <code>gpt-4o</code> and <code>text-embedding-3-small</code>; pdfjs-dist; Tailwind CSS and shadcn/ui.</p></div>
+</article>
+<aside class="rail" data-rail="boardroom"></aside>
+</div></section>
+
+<!-- ============ CHATBOT ============ -->
+<section class="view" id="v-chatbot"><div class="wrap report">
+<article>
+<p class="kick">Project<i></i>Jan 18, 2025</p>
+<h1>A bilingual sales chatbot for a lithium battery supplier</h1>
+<p class="dek">Built for Supermexx, a lithium-ion battery company, the bot answers product, safety and shipping questions, recommends a battery chemistry, runs a cart and checkout, replies in English or French and reads its answers aloud.</p>
+<p class="byline"><a href="https://github.com/raunaqdev/AI-chatbot">View code on GitHub</a></p>
+<div class="tiles"><div><b>37</b><span>Intents, from greetings to warranty claims</span></div><div><b>279</b><span>Training phrases behind the intent classifier</span></div><div><b>2</b><span>Languages, English and French, with spoken replies</span></div></div>
+<div class="flow"><div><b>Message</b>Typed in English or French; French is translated to English first</div><div><b>Intent</b>TF-IDF features and a naive Bayes classifier pick one of 37 intents</div><div><b>Handler</b>Cart, checkout, recommendation or a scripted answer</div><div><b>Answer</b>Intents without a custom handler return one of their stored replies</div><div><b>Reply</b>Translated back if needed and voiced with gTTS</div></div>
+<div class="fact"><span class="n">1</span><p><b>Most of the training data covers buying, not chatting.</b> Shopping and cart intents hold 78 of the 279 training phrases, more than any other group, reflecting how much of the bot's job is handling carts and orders.</p>
+<figure class="figure" data-chart="intents"></figure></div>
+<div class="fact"><span class="n">2</span><p><b>The recommendation flow asks about use, budget, size and lifecycle, then matches a chemistry.</b> Its knowledge base rates each battery type; cycle life is the clearest difference between them, from 200–300 cycles for lead-acid to 500–1,500 for lithium-ion.</p>
+<figure class="figure" data-chart="cycles"></figure></div>
+<div class="fact"><span class="n">3</span><p><b>How it evolved.</b> An early notebook trained a small LSTM intent model in Keras and used DialoGPT to generate replies when no intent matched. The Flask app swapped in a lighter TF-IDF and naive Bayes classifier with scripted answers, and added session carts, an eight-step checkout, French translation with deep-translator and voice output with gTTS.</p></div>
+</article>
+<aside class="rail" data-rail="chatbot"></aside>
+</div></section>
+
+<!-- ============ ABOUT ============ -->
+<section class="view" id="v-about"><div class="wrap report">
+<article>
+<p class="kick">About</p>
+<h1>Raunaq (Ronny) Singh Dev</h1>
+<p class="dek">I'm a data analyst in Burnaby, BC. I like taking messy public data, joining it, modelling it and explaining what it says in plain charts. I've evaluated generative AI output at TELUS Digital, migrated on-premises systems to AWS, and built NLP and RAG applications.</p>
+<p class="byline"><span>raunaq.dev19@gmail.com</span><a href="mailto:raunaq.dev19@gmail.com">Email</a><a href="https://www.linkedin.com/in/ronnysinghdev">LinkedIn</a><a href="https://github.com/raunaqdev">GitHub</a></p>
+<div class="cv">
+<div><h3>Experience</h3><ul>
+<li>Data Analyst, TELUS Digital AI Data Solutions<small>Apr–Aug 2026. Generative AI evaluation and RLHF.</small></li>
+<li>Teaching Assistant, Thompson Rivers University<small>Jan–Apr 2025. Faculty of Science.</small></li>
+<li>Cloud Consultant, F13 Technologies<small>Dec 2022–May 2023. Migrated on-premises data and systems to AWS for public-sector clients.</small></li>
+<li>Solutions Architect, Saeco Strips Pvt. Ltd.<small>Jun–Nov 2022.</small></li>
+</ul></div>
+<div><h3>Education and credentials</h3><ul>
+<li>Post-Baccalaureate Diploma, Applied Data Science<small>Thompson Rivers University, Kamloops, 2023–2025</small></li>
+<li>Bachelor of Engineering, Computer Science<small>Guru Nanak Dev Engineering College, Ludhiana, 2018–2022</small></li>
+<li>AWS Certified Solutions Architect – Professional<small>2021–2024</small></li>
+<li>AWS Partner accreditations<small>Technical, Cloud Economics, Sales</small></li>
+</ul></div>
+<div><h3>Skills</h3><ul>
+<li>Analysis<small>Python (pandas, NumPy, scikit-learn), SQL, R, statistics, feature engineering</small></li>
+<li>Machine learning and NLP<small>Regression, ensembles, text classification, TF-IDF, BERT, LLM evaluation, RAG</small></li>
+<li>Data platforms<small>MongoDB, MySQL, PySpark, Databricks, AWS (S3, RDS, EC2, IAM)</small></li>
+</ul></div>
+<div><h3>Visualization and apps</h3><ul>
+<li>Reporting<small>Power BI, Tableau, matplotlib, seaborn, Plotly</small></li>
+<li>Applications<small>Flask, Next.js, TypeScript, Git</small></li>
+<li>Earlier work<small><a href="https://github.com/raunaqdev/devrep">devrep</a>, my first Flask app (2019)</small></li>
+</ul></div>
+</div>
+</article>
+<aside class="rail" data-rail="about"></aside>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div><b>Raunaq Singh Dev</b><p>Data analysis, machine learning and AI projects. Every chart on this site is rebuilt from data in the linked GitHub repositories.</p></div>
+<div><b>Projects</b><p><a href="#wait-times">Health wait times</a></p><p><a href="#bug-prediction">GitHub bug prediction</a></p><p><a href="#boardroom">AI Boardroom</a></p><p><a href="#chatbot">Battery chatbot</a></p></div>
+<div><b>Contact</b><p>raunaq.dev19@gmail.com</p><p><a href="https://www.linkedin.com/in/ronnysinghdev">LinkedIn</a></p><p><a href="https://github.com/raunaqdev">GitHub</a></p></div>
+<p class="fine">© 2026 Raunaq Singh Dev. Layout inspired by data journalism sites; charts and text are my own.</p>
+</div></footer>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+{
+const YRS=[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023];
+const C={gold:'var(--gold)',blue:'var(--blue)',teal:'var(--teal)',neutral:'var(--neutral)'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=0)=>v.toLocaleString('en-CA',{minimumFractionDigits:d,maximumFractionDigits:d});
+const SRC_W='Source: Canadian Institute for Health Information (CIHI) wait-times data, Canada-level values, as saved in the project repository.';
+
+const CHARTS={
+waitLine:{title:'Median wait for joint replacement rose in the 2010s and spiked in 2020',sub:'Median days from decision to treatment, Canada',type:'line',x:YRS,unit:' days',
+ series:[{name:'Knee replacement',c:C.gold,v:[99,108,107,105,101,110,118,129,122,121,197,159,198,161]},{name:'Hip replacement',c:C.blue,v:[83,90,89,88,89,93,98,105,105,106,165,134,164,131]},{name:'Cataract surgery',c:C.teal,v:[52,49,47,47,49,58,68,66,65,67,133,72,73,66]}],
+ yMax:220,ann:{i:10,text:'2020: pandemic backlogs'},note:'Note: Median is the 50th percentile wait. 2009 values were not reported for these procedures.',src:SRC_W},
+kneeProv:{title:'Knee replacement waits in 2023 ranged from 94 days in Ontario to 318 in Saskatchewan',sub:'Median wait for knee replacement in 2023, in days',type:'bars',unit:' days',
+ rowHead:'Province',rows:[['Ontario',94],['British Columbia',156,'hl'],['Canada',161,'n'],['Alberta',188],['Nova Scotia',205],['Manitoba',215],['New Brunswick',226],['Quebec',246],['Newfoundland and Labrador',273],['Prince Edward Island',286],['Saskatchewan',318]],
+ max:330,note:'Note: Territories did not report this indicator. Canada shown in grey.',src:SRC_W},
+bench:{title:'Fewer patients get joint and cataract surgery within the benchmark time',sub:'% of patients treated within the clinical benchmark, Canada',type:'line',x:YRS,unit:'%',
+ series:[{name:'Cataract surgery',c:C.teal,v:[83,82,83,81,80,76,73,71,70,70,45,66,66,70]},{name:'Hip replacement',c:C.blue,v:[84,83,81,82,82,81,78,76,75,75,56,65,57,66]},{name:'Knee replacement',c:C.gold,v:[80,76,76,77,78,77,72,68,69,70,47,59,50,59]}],
+ yMin:0,yMax:100,note:'Note: Benchmarks are 26 weeks for hip and knee replacement and 16 weeks for cataract surgery.',src:SRC_W},
+docs:{title:'Canada had 243 physicians per 100,000 people in 2023, up from 197 in 2008',sub:'Physicians per 100,000 population, Canada',type:'line',x:[2008,2009,...YRS],unit:'',
+ series:[{name:'Physicians per 100,000',c:C.gold,v:[197,203,205,211,216,221,226,230,233,237,242,243,242,246,247,243],extra:{label:'Physicians',v:[65440,68101,69699,72529,75142,77674,79905,82198,84063,86643,89772,91372,92173,94119,96020,97384]}}],
+ yMin:150,yMax:260,note:'Note: All physicians, all specialties. The y-axis starts at 150.',src:'Source: CIHI physician supply and distribution data, as saved in the project repository.'},
+models:{title:'A random forest explained 91% of the variation in physician counts; linear models explained 18%',sub:'R² on a held-out 20% of rows, by model',type:'bars',unit:'',dec:2,
+ tdec:3,rows:[['Random forest',0.907,'hl'],['Gradient boosting',0.790],['Linear regression',0.179,'n'],['Ridge regression',0.179,'n'],['Lasso regression',0.000,'n']],max:1,
+ table:{head:['Model','R²','RMSE','MAE','CV mean R²'],rows:[['Random forest',.907,.310,.093,.940],['Gradient boosting',.790,.467,.227,.800],['Linear regression',.179,.923,.456,.169],['Ridge regression',.179,.923,.456,.169],['Lasso regression',.000,1.019,.534,-.001]]},
+ note:'Note: Target is the standardized number of physicians in each merged province-year-category row. Errors are in standard-deviation units. Lasso (alpha 1.0) shrank all coefficients to zero.',src:'Source: Model results in Preprocessing.ipynb, pallative-care-project repository.'},
+labels:{title:'Questions are only 9% of 150,000 labelled GitHub issues',sub:'Share of training issues by label',type:'bars',unit:'%',dec:1,
+ rows:[['Feature request',46.07],['Bug',44.55],['Question',9.38,'hl2']],max:50,
+ table:{head:['Label','Issues','Share'],rows:[['Feature request','69,106','46.1%'],['Bug','66,827','44.6%'],['Question','14,067','9.4%']]},
+ note:'',src:'Source: GitHub Bugs Prediction dataset (MachineHack/Kaggle), embold_train collection; counts from a MongoDB aggregation.'},
+recall:{title:'The model found 78% of bugs and feature requests but only 17% of questions',sub:'Precision and recall by class, TF-IDF + logistic regression, held-out issues',type:'grouped',
+ groups:['Bug','Feature request','Question'],series:[{name:'Recall',c:C.gold,v:[78,78,17]},{name:'Precision',c:C.blue,v:[73,73,56]}],max:100,unit:'%',
+ table:{head:['Class','Precision','Recall','F1','Issues'],rows:[['Bug','0.73','0.78','0.76','13,205'],['Feature request','0.73','0.78','0.76','13,910'],['Question','0.56','0.17','0.27','2,822']]},
+ note:'Note: Recall is the share of each class the model found; precision is the share of its predictions for that class that were right. Overall accuracy 72.6% on 29,937 issues (80/20 split).',src:'Source: training_model.ipynb, GitHub-bug-prediction repository.'},
+shift:{title:'The model labelled 5.7% of new issues as questions, against 9.4% in training',sub:'Share of issues by label: training labels vs model predictions on the test set',type:'grouped',
+ groups:['Bug','Feature request','Question'],series:[{name:'Training labels',c:C.blue,v:[44.6,46.1,9.4]},{name:'Predicted, test set',c:C.gold,v:[43.0,51.3,5.7]}],max:60,unit:'%',dec:1,
+ table:{head:['Label','Training labels','Predicted, test set'],rows:[['Bug','44.6%','43.0% (12,869)'],['Feature request','46.1%','51.3% (15,341)'],['Question','9.4%','5.7% (1,709)']]},
+ note:'Note: 29,919 test issues after dropping empty rows; predictions from the logistic regression model in predict.py.',src:'Source: data/predictions_embold_test.csv, GitHub-bug-prediction repository.'},
+intents:{title:'Shopping and cart intents hold the most training phrases',sub:'Training phrases per intent group (279 phrases across 37 intents)',type:'bars',unit:'',
+ rows:[['Shopping and cart (10 intents)',78,'hl'],['Business and after-sales (9)',66],['Products and technical help (8)',55],['Small talk and moderation (5)',41],['Orders, pricing and shipping (6)',39]],max:90,
+ table:{head:['Group','Intents','Phrases','Example intents'],rows:[['Shopping and cart',10,78,'add_to_cart, checkout, view_cart'],['Business and after-sales',9,66,'warranty_claims, compliance_info, partner_inquiry'],['Products and technical help',8,55,'battery_selection, troubleshooting, safety_protocols'],['Small talk and moderation',5,41,'greeting, thanks, abuse'],['Orders, pricing and shipping',6,39,'order_tracking, quote_request, bulk_orders']]},
+ note:'Note: Groups are my own grouping of the intent tags in intents.py; "checkout" appears twice and is counted as one intent.',src:'Source: intents.py, AI-chatbot repository.'},
+cycles:{title:'Lithium-ion lasts up to 1,500 charge cycles; lead-acid 300 at most',sub:'Rated cycle life by battery chemistry, as stored in the bot’s knowledge base',type:'range',max:1600,ticks:[0,400,800,1200,1600],
+ rows:[['Lithium-ion',500,1500],['Nickel-metal hydride',500,1000],['Lithium polymer',300,500],['Lead-acid',200,300]],
+ table:{head:['Chemistry','Cycles (low)','Cycles (high)','Energy density'],rows:[['Lithium-ion','500','1,500','High'],['Nickel-metal hydride','500','1,000','Medium'],['Lithium polymer','300','500','High'],['Lead-acid','200','300','Low']]},
+ note:'Note: Ranges are the general figures the bot quotes, not test results.',src:'Source: battery_data.py, AI-chatbot repository.'}
+};
+
+const tip=document.getElementById('tip');
+const showTip=(html,x,y)=>{tip.innerHTML=html;tip.style.opacity=1;const r=tip.getBoundingClientRect();let L=x+14,T=y+14;if(L+r.width>innerWidth-8)L=x-r.width-14;if(T+r.height>innerHeight-8)T=y-r.height-14;tip.style.left=Math.max(8,L)+'px';tip.style.top=Math.max(8,T)+'px'};
+const hideTip=()=>{tip.style.opacity=0};
+
+function tableHTML(ch){
+ let head,rows;
+ if(ch.table){head=ch.table.head;rows=ch.table.rows.map(r=>r.map((c,i)=>typeof c==='number'?fmt(c,i?(ch.tdec??ch.dec??0):0):c))}
+ else if(ch.type==='line'){head=['Year',...ch.series.map(s=>s.name),...ch.series.filter(s=>s.extra).map(s=>s.extra.label)];rows=ch.x.map((y,i)=>[y,...ch.series.map(s=>fmt(s.v[i])+(ch.unit==='%'?'%':'')),...ch.series.filter(s=>s.extra).map(s=>fmt(s.extra.v[i]))])}
+ else {head=[ch.rowHead||'',ch.sub.split(',')[0]];rows=ch.rows.map(r=>[r[0],fmt(r[1],ch.dec||0)+(ch.unit==='%'?'%':'')])}
+ return '<div class="scroll"><table><thead><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+
+function legendHTML(ch){
+ if(ch.type==='line'&&ch.series.length>1)return '<div class="legend">'+ch.series.map(s=>'<span><i style="background:'+s.c+'"></i>'+esc(s.name)+'</span>').join('')+'</div>';
+ if(ch.type==='grouped')return '<div class="legend">'+ch.series.map(s=>'<span><i class="sq" style="background:'+s.c+'"></i>'+esc(s.name)+'</span>').join('')+'</div>';
+ return '';
+}
+
+function bodyHTML(ch,key){
+ const u=ch.unit||'';const d=ch.dec||0;
+ if(ch.type==='line')return '<div class="fig'+(ch.series.length>1?' tall':'')+'"><svg data-line="'+key+'" role="img" aria-label="'+esc(ch.title)+'"></svg></div>';
+ if(ch.type==='bars')return '<div class="rows">'+ch.rows.map(r=>{const cls=r[2]==='n'?' n':r[2]==='hl2'?'':'';const w=Math.max(0,r[1]/ch.max*100);return '<span class="l'+(r[2]==='hl'||r[2]==='hl2'||r[2]==='n'?' hl':'')+'">'+esc(r[0])+'</span><span class="t" data-tip="'+esc(r[0])+'|'+fmt(r[1],d)+u+'"><span class="b'+cls+'" style="width:'+w+'%;display:block"></span></span><span class="v">'+fmt(r[1],d)+(u==='%'?'%':'')+'</span>'}).join('')+'</div>';
+ if(ch.type==='grouped')return '<div class="grp">'+ch.groups.map((g,gi)=>'<span class="l">'+esc(g)+'</span><div class="bars">'+ch.series.map(s=>'<div class="bar"><span class="t" data-tip="'+esc(g)+'|'+esc(s.name)+': '+fmt(s.v[gi],d)+u+'"><span class="b" style="display:block;width:'+(s.v[gi]/ch.max*100)+'%;background:'+s.c+'"></span></span><span class="v">'+fmt(s.v[gi],d)+u+'</span></div>').join('')+'</div>').join('')+'</div>';
+ if(ch.type==='range')return '<div class="range">'+ch.rows.map(r=>'<span class="l">'+esc(r[0])+'</span><span class="t" data-tip="'+esc(r[0])+'|'+fmt(r[1])+'–'+fmt(r[2])+' cycles"><span class="r" style="left:'+(r[1]/ch.max*100)+'%;width:'+((r[2]-r[1])/ch.max*100)+'%"></span></span>').join('')+'<span></span><div class="ax">'+ch.ticks.map(t=>'<span style="left:'+(t/ch.max*100)+'%">'+fmt(t)+'</span>').join('')+'</div></div>';
+ return '';
+}
+
+function buildFigure(el){
+ const key=el.dataset.chart,ch=CHARTS[key],compact=el.dataset.compact;
+ el.innerHTML='<p class="ft">'+esc(ch.title)+'</p><p class="fs">'+esc(ch.sub)+'</p><div class="cview">'+legendHTML(ch)+bodyHTML(ch,key)+'</div><div class="tview">'+tableHTML(ch)+'</div>'+
+ (compact?'<p class="fnote">'+esc(ch.src)+'</p>':'<p class="fnote">'+(ch.note?esc(ch.note)+'<br>':'')+esc(ch.src)+'</p><p class="credit">Raunaq Singh Dev</p><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="c">Chart</button><button role="tab" aria-selected="false" data-t="d">Data</button></div>');
+ el.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{el.classList.toggle('data',b.dataset.t==='d');el.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)))}));
+ el.querySelectorAll('[data-tip]').forEach(t=>{const [a,b]=t.dataset.tip.split('|');t.tabIndex=0;t.setAttribute('aria-label',a+', '+b);
+  t.addEventListener('pointermove',e=>showTip('<b>'+esc(a)+'</b>'+esc(b),e.clientX,e.clientY));t.addEventListener('pointerleave',hideTip);
+  t.addEventListener('focus',()=>{const r=t.getBoundingClientRect();showTip('<b>'+esc(a)+'</b>'+esc(b),r.right,r.top)});t.addEventListener('blur',hideTip)});
+ const svg=el.querySelector('svg[data-line]');if(svg)lineChart(svg,ch);
+}
+
+function niceTicks(lo,hi,n){const span=hi-lo,step0=span/n,mag=10**Math.floor(Math.log10(step0)),st=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=step0);const out=[];for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st)out.push(+v.toFixed(6));return out}
+
+function lineChart(s,ch){
+ const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const narrow=W<520,M={l:40,r:narrow?14:122,t:14,b:28};
+  const pw=W-M.l-M.r,ph=H-M.t-M.b,lo=ch.yMin??0,hi=ch.yMax;if(pw<60||ph<60)return;
+  const X=i=>M.l+i/(ch.x.length-1)*pw,Y=v=>M.t+ph-(v-lo)/(hi-lo)*ph;
+  const ticks=niceTicks(lo,hi,narrow?4:5);
+  let g=ticks.map(t=>'<line x1="'+M.l+'" x2="'+(M.l+pw)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" style="stroke:var(--hair)" stroke-width="1"/><text x="'+(M.l-8)+'" y="'+(Y(t)+4)+'" text-anchor="end">'+fmt(t)+'</text>').join('');
+  g+='<line x1="'+M.l+'" x2="'+(M.l+pw)+'" y1="'+Y(lo)+'" y2="'+Y(lo)+'" style="stroke:var(--ink2)" stroke-width="1"/>';
+  const every=narrow?(ch.x.length>14?5:4):(ch.x.length>14?3:2);
+  const last=ch.x.length-1;ch.x.forEach((y,i)=>{if((i%every===0&&last-i>=Math.ceil(every*0.75))||i===last)g+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle">'+y+'</text>'});
+  if(ch.ann&&!narrow){const ax=X(ch.ann.i),top=M.t+6;g+='<line x1="'+ax+'" x2="'+ax+'" y1="'+(top+6)+'" y2="'+(Y(Math.max(...ch.series.map(z=>z.v[ch.ann.i])))-8)+'" style="stroke:var(--ink2)" stroke-width="1"/><text x="'+(ax-8)+'" y="'+(top+4)+'" text-anchor="end">'+esc(ch.ann.text)+'</text>'}
+  ch.series.forEach(z=>{g+='<path d="'+z.v.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')+'" fill="none" style="stroke:'+z.c+'" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>';
+   const n=z.v.length-1;g+='<circle cx="'+X(n)+'" cy="'+Y(z.v[n])+'" r="4.5" style="fill:'+z.c+';stroke:var(--bg)" stroke-width="2"/>'});
+  if(!narrow){const labs=ch.series.map(z=>({z,y:Y(z.v[z.v.length-1])})).sort((a,b)=>a.y-b.y);
+   for(let k=1;k<labs.length;k++)if(labs[k].y-labs[k-1].y<34)labs[k].y=labs[k-1].y+34;
+   const over=labs.length?labs[labs.length-1].y-(M.t+ph):0;if(over>0)labs.forEach(l=>l.y-=over);
+   labs.forEach(l=>{const v=l.z.v[l.z.v.length-1];if(ch.series.length>1)g+='<rect x="'+(M.l+pw+10)+'" y="'+(l.y+5)+'" width="10" height="3" rx="1.5" style="fill:'+l.z.c+'"/>';g+='<text class="lab" x="'+(M.l+pw+10)+'" y="'+(l.y-2)+'">'+fmt(v)+(ch.unit==='%'?'%':'')+'</text><text x="'+(M.l+pw+24)+'" y="'+(l.y+14)+'">'+esc(ch.series.length>1?l.z.name.replace(' replacement','').replace(' surgery',''):'')+'</text>'})}
+  else {const z=ch.series[0],n=z.v.length-1;if(ch.series.length===1)g+='<text class="lab" x="'+(X(n)-8)+'" y="'+(Y(z.v[n])-10)+'" text-anchor="end">'+fmt(z.v[n])+'</text>'}
+  g+='<line class="xh" x1="0" x2="0" y1="'+M.t+'" y2="'+(M.t+ph)+'" style="stroke:var(--ink2);opacity:0" stroke-width="1"/>';
+  g+=ch.series.map((z,k)=>'<circle class="hd" data-k="'+k+'" r="5" style="fill:'+z.c+';stroke:var(--bg);opacity:0" stroke-width="2"/>').join('');
+  g+='<rect class="hit" x="'+M.l+'" y="'+M.t+'" width="'+pw+'" height="'+ph+'" fill="transparent" tabindex="0" aria-label="Move to read values by year"/>';
+  s.innerHTML=g;
+  const hit=s.querySelector('.hit'),xh=s.querySelector('.xh'),dots=[...s.querySelectorAll('.hd')];let cur=ch.x.length-1;
+  const show=(i,cx,cy)=>{cur=i;const x=X(i);xh.setAttribute('x1',x);xh.setAttribute('x2',x);xh.style.opacity=1;
+   dots.forEach((d,k)=>{d.setAttribute('cx',x);d.setAttribute('cy',Y(ch.series[k].v[i]));d.style.opacity=1});
+   const rows=ch.series.map(z=>({z,v:z.v[i]})).sort((a,b)=>b.v-a.v).map(o=>'<div class="row"><span><i style="background:'+o.z.c+'"></i>'+esc(o.z.name)+'</span><span>'+fmt(o.v)+(ch.unit==='%'?'%':ch.unit)+'</span></div>'+(o.z.extra?'<div class="row"><span>'+esc(o.z.extra.label)+'</span><span>'+fmt(o.z.extra.v[i])+'</span></div>':'')).join('');
+   showTip('<b>'+ch.x[i]+'</b>'+rows,cx,cy)};
+  const clear=()=>{xh.style.opacity=0;dots.forEach(d=>d.style.opacity=0);hideTip()};
+  hit.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect(),px=e.clientX-r.left;const i=Math.max(0,Math.min(ch.x.length-1,Math.round((px-M.l)/pw*(ch.x.length-1))));show(i,e.clientX,e.clientY)});
+  hit.addEventListener('pointerleave',clear);hit.addEventListener('blur',clear);
+  hit.addEventListener('focus',()=>{const r=s.getBoundingClientRect();show(cur,r.left+X(cur),r.top+M.t)});
+  hit.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const i=Math.max(0,Math.min(ch.x.length-1,cur+(e.key==='ArrowRight'?1:-1)));const r=s.getBoundingClientRect();show(i,r.left+X(i),r.top+M.t)}});
+ };
+ const ro=new ResizeObserver(draw);ro.observe(s);
+}
+
+/* RAG pipeline diagram */
+function ragDiagram(){
+ const box=document.getElementById('ragdiag');
+ const R=[['Once per document',[['PDF upload','pitch deck, plan'],['Extract text','pdfjs-dist'],['Chunk','1,000 chars, 200 overlap'],['Embed chunks','text-embedding-3-small']]],
+  ['Every question',[['Question','typed in chat'],['Embed query','same model'],['Retrieve','cosine, top 5 chunks'],['GPT-4o','3 personas + summary']]]];
+ const node=(x,y,w,h,st,last)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" style="fill:'+(last?'var(--gold)':'var(--bg)')+';stroke:'+(last?'var(--gold)':'var(--rule)')+'"/><text x="'+(x+12)+'" y="'+(y+22)+'" style="font-weight:700'+(last?';fill:#111':'')+'">'+st[0]+'</text><text class="sub" x="'+(x+12)+'" y="'+(y+40)+'"'+(last?' style="fill:#111"':'')+'>'+st[1]+'</text>';
+ const draw=()=>{const W=box.clientWidth;if(W<120)return;let g='',H;
+  if(W>=600){const gap=22,bw=(W-32-3*gap)/4,bh=54;H=250;
+   R.forEach((row,ri)=>{const y0=ri?150:38;g+='<text class="sub" x="16" y="'+(y0-12)+'" style="font-weight:700">'+row[0]+'</text>';
+    row[1].forEach((st,i)=>{const x=16+i*(bw+gap);g+=node(x,y0,bw,bh,st,ri===1&&i===3);if(i<3)g+='<path d="M'+(x+bw+4)+' '+(y0+27)+'h'+(gap-8)+'m-5-5 5 5-5 5" fill="none" style="stroke:var(--ink2)" stroke-width="1.6"/>'})});
+   const xe=16+3*(bw+gap)+bw/2,xr=16+2*(bw+gap)+bw/2;
+   g+='<path d="M'+xe+' 94V118H'+xr+'V144m-5-6 5 6 5-6" fill="none" style="stroke:var(--ink2)" stroke-width="1.6"/><text class="sub" x="'+(xr+10)+'" y="136">vectors kept in the browser session</text>';
+   g+='<text class="sub" x="16" y="'+(H-12)+'">The reply streams back and the interface splits it into CEO, CTO, CFO and summary bubbles.</text>'}
+  else{const bh=50,bw=W-32;let y=10;R.forEach((row,ri)=>{g+='<text class="sub" x="16" y="'+(y+14)+'" style="font-weight:700">'+row[0]+'</text>';y+=24;row[1].forEach((st,i)=>{g+=node(16,y,bw,bh,st,ri===1&&i===3);if(i<3)g+='<path d="M'+(W/2)+' '+(y+bh+2)+'v10" style="stroke:var(--ink2)" stroke-width="1.6"/>';y+=bh+14});y+=8});H=y}
+  box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+g+'</svg>'};
+ const ro2=new ResizeObserver(draw);ro2.observe(box);
+}
+
+/* front page lists */
+const PUBS=[
+ ['wait-times','Report','Jan 17, 2025','Canadians waited 63% longer for knee replacements in 2023 than in 2010','CIHI physician supply and wait-time tables, merged and modelled with five regressors.','w'],
+ ['bug-prediction','Short read','Jan 18, 2025','A text classifier caught about 8 in 10 GitHub bugs, but fewer than 2 in 10 questions','NLP on 150,000 GitHub issues with MongoDB, PySpark, logistic regression and BERT.','b'],
+ ['boardroom','Decoded','Jul 6, 2026','How I built a boardroom of three AI executives that argue over your PDF','A Next.js RAG app: pdf.js, OpenAI embeddings, cosine retrieval and one GPT-4o call.','r'],
+ ['chatbot','Project','Jan 18, 2025','A bilingual sales chatbot for a lithium battery supplier','Flask, TF-IDF intent classification, cart and checkout, French translation and voice replies.','c']];
+const THUMB={w:'<svg viewBox="0 0 160 100" aria-hidden="true"><path d="M10 70L30 64 50 66 70 58 90 56 110 22 130 40 150 34" fill="none" style="stroke:var(--gold)" stroke-width="3"/><path d="M10 76L30 72 50 72 70 66 90 64 110 36 130 50 150 48" fill="none" style="stroke:var(--blue)" stroke-width="3"/></svg>',
+ b:document.querySelector('#v-home .thumb[href="#bug-prediction"]').innerHTML,c:document.querySelector('#v-home .thumb[href="#chatbot"]').innerHTML,r:document.querySelector('#v-home .thumb[href="#boardroom"]').innerHTML};
+document.getElementById('publist').innerHTML=PUBS.map(p=>'<div class="pub"><a class="thumb" href="#'+p[0]+'" aria-hidden="true" tabindex="-1">'+THUMB[p[5]]+'</a><div><p class="kick">'+p[1]+'<i></i>'+p[2]+'</p><h2><a href="#'+p[0]+'">'+esc(p[3])+'</a></h2><p>'+esc(p[4])+'</p></div></div>').join('');
+const NUMS=[['wait-times','Ontario’s median knee replacement wait was 94 days in 2023; Saskatchewan’s was 318'],['wait-times','Canada added about 32,000 physicians between 2008 and 2023'],['bug-prediction','Only 17% of GitHub questions were recognised as questions by the model'],['boardroom','One GPT-4o call plays three executives, grounded in five retrieved passages'],['chatbot','279 training phrases teach the battery bot 37 intents in two languages']];
+document.getElementById('keynums').innerHTML=NUMS.map(n=>'<li><a href="#'+n[0]+'">'+esc(n[1])+'</a></li>').join('');
+
+/* right rails */
+const RAIL_PROJ=[['wait-times','Canadians waited 63% longer for knee replacements in 2023'],['bug-prediction','A text classifier caught 8 in 10 GitHub bugs, but few questions'],['boardroom','Three AI executives that argue over your PDF'],['chatbot','A bilingual sales chatbot for a battery supplier']];
+const TOOLS={'wait-times':['Python','pandas','scikit-learn','Random forest','Gradient boosting','matplotlib','seaborn','Flask'],'bug-prediction':['MongoDB Atlas','PySpark','Databricks','NLTK','TF-IDF','Logistic regression','BERT','Typer CLI'],boardroom:['Next.js','TypeScript','RAG','OpenAI API','GPT-4o','Vercel AI SDK','pdf.js','Tailwind'],chatbot:['Flask','scikit-learn','Naive Bayes','TF-IDF','Keras LSTM','DialoGPT','deep-translator','gTTS','JavaScript'],about:['Python','SQL','R','Machine learning','NLP','AWS','Power BI','MongoDB']};
+document.querySelectorAll('aside.rail').forEach(a=>{const me=a.dataset.rail;a.innerHTML='<div class="box"><div class="bar">'+(me==='about'?'Core skills':'Tools used')+'</div><div class="chips">'+TOOLS[me].map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></div><div class="box"><div class="bar">More projects</div><ul>'+RAIL_PROJ.filter(p=>p[0]!==me).map(p=>'<li><a href="#'+p[0]+'">'+esc(p[1])+'</a></li>').join('')+'</ul></div>'+(me!=='about'?'<div class="box"><div class="bar">Get in touch</div><ul><li>raunaq.dev19@gmail.com</li><li><a href="https://www.linkedin.com/in/ronnysinghdev">LinkedIn</a></li></ul></div>':'')});
+
+document.querySelectorAll('figure[data-chart]').forEach(buildFigure);
+ragDiagram();
+
+/* routing */
+const VIEWS=['home','wait-times','bug-prediction','boardroom','chatbot','about'];
+const route=()=>{const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'home';
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ document.querySelectorAll('nav.main a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ hideTip();if(h&&VIEWS.includes(h))window.scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
